@@ -1,8 +1,26 @@
-"""Демо-сцены: меню и игровой экран."""
+"""Демо-игра: пример использования движка tsunderengine."""
 
 import pygame
 
-from engine import Scene
+from engine import (
+    Box,
+    MovementSystem,
+    Position,
+    RenderSystem,
+    Scene,
+    System,
+    Velocity,
+    World,
+)
+
+
+class WrapSystem(System):
+    """Игровая система: объект ушёл за правый край — возвращаем слева."""
+
+    def update(self, dt):
+        for _eid, (pos,) in self.world.query(Position):
+            if pos.x > 800:
+                pos.x = -50
 
 
 class MenuScene(Scene):
@@ -21,18 +39,25 @@ class MenuScene(Scene):
 class GameScene(Scene):
     def on_enter(self):
         self.font = pygame.font.SysFont("arial", 24)
-        self.x = 0.0
+
+        self.world = World()
+        self.world.add_system(MovementSystem())
+        self.world.add_system(WrapSystem())
+        self.world.add_system(RenderSystem())
+
+        square = self.world.create_entity()
+        self.world.add(square, Position(0, 300))
+        self.world.add(square, Velocity(200, 0))
+        self.world.add(square, Box(50, 50, (200, 80, 120)))
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN and event.key == pygame.K_BACKSPACE:
             self.manager.switch("menu")
 
     def update(self, dt):
-        self.x += 200 * dt
-        if self.x > 800:
-            self.x = -50
+        self.world.update(dt)
 
     def draw(self, screen):
-        pygame.draw.rect(screen, (200, 80, 120), (int(self.x), 300, 50, 50))
+        self.world.draw(screen)
         text = self.font.render("Backspace: меню", True, (230, 230, 230))
         screen.blit(text, (60, 40))

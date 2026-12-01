@@ -2,6 +2,8 @@
 
 import pygame
 
+from .scene import SceneManager
+
 
 class Engine:
     def __init__(self, width=800, height=600, title="tsunderengine", fps=60):
@@ -12,14 +14,17 @@ class Engine:
         self.fps = fps
         self.running = False
         self.dt = 0.0
+        self.scenes = SceneManager()
 
-    def run(self):
+    def run(self, start_scene):
+        self.scenes.switch(start_scene)
         self.running = True
         while self.running:
             self.dt = self.clock.tick(self.fps) / 1000.0
             self._process_events()
-            self.update(self.dt)
-            self.draw(self.screen)
+            self.scenes.update(self.dt)
+            self.screen.fill((30, 30, 40))
+            self.scenes.draw(self.screen)
             pygame.display.flip()
         pygame.quit()
 
@@ -29,9 +34,4 @@ class Engine:
                 self.running = False
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 self.running = False
-
-    def update(self, dt):
-        pass
-
-    def draw(self, screen):
-        screen.fill((30, 30, 40))
+            self.scenes.handle_event(event)

@@ -26,3 +26,9 @@ class Box:
 class Sprite:
     name: str = ""
     layer: int = 0
+
+
+@dataclass
+class Collider:
+    width: int = 32
+    height: int = 32

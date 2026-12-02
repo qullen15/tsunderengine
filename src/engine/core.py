@@ -5,6 +5,7 @@ import pygame
 from .input import Input
 from .scene import SceneManager
 from .assets import Assets
+from .events import EventBus
 
 
 class Engine:
@@ -18,6 +19,7 @@ class Engine:
         self.running = False
         self.dt = 0.0
         self.input = Input()
+        self.events = EventBus()
         self.scenes = SceneManager(self)
 
     def run(self, start_scene):

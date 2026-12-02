@@ -11,6 +11,8 @@ from engine import (
     System,
     Velocity,
     World,
+    Collider,
+    CollisionSystem,
 )
 
 
@@ -68,16 +70,35 @@ class GameScene(Scene):
         controls.bind("up", [pygame.K_UP, pygame.K_w])
         controls.bind("down", [pygame.K_DOWN, pygame.K_s])
 
+        self.engine.events.clear()
+        self.engine.events.subscribe("collision", self.on_collision)
+
         self.world = World()
         self.world.add_system(ControlSystem(controls))
         self.world.add_system(MovementSystem())
+        self.world.add_system(CollisionSystem(self.engine.events))
         self.world.add_system(WrapSystem())
         self.world.add_system(RenderSystem(self.engine.assets))
 
         ball = self.world.create_entity()
-        self.world.add(ball, Position(350, 300))
+        self.world.add(ball, Position(350, 400))
         self.world.add(ball, Velocity(0, 0))
         self.world.add(ball, Sprite("ball.png"))
+        self.world.add(ball, Collider(44, 44))
+
+        self.bricks = set()
+        for i in range(3):
+            brick = self.world.create_entity()
+            self.world.add(brick, Position(200 + i * 100, 150))
+            self.world.add(brick, Sprite("brick.png"))
+            self.world.add(brick, Collider(64, 24))
+            self.bricks.add(brick)
+
+    def on_collision(self, a, b):
+        for eid in (a, b):
+            if eid in self.bricks:
+                self.bricks.discard(eid)
+                self.world.destroy_entity(eid)
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN and event.key == pygame.K_BACKSPACE:

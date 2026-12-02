@@ -6,11 +6,11 @@ from .systems import MovementSystem, RenderSystem
 from .input import Input
 from .assets import Assets
 from .events import EventBus
-from .physics import CollisionSystem, overlaps
+from .physics import CollisionSystem, BoundsBounceSystem, overlaps
 
 __all__ = [
     "Engine", "Scene", "SceneManager", "World", "System",
     "Position", "Velocity", "Box", "Sprite", "Collider",
     "MovementSystem", "RenderSystem", "CollisionSystem", "overlaps",
-    "Input", "Assets", "EventBus",
+    "Input", "Assets", "EventBus", "BoundsBounceSystem",
 ]

@@ -13,16 +13,8 @@ from engine import (
     World,
     Collider,
     CollisionSystem,
+    BoundsBounceSystem,
 )
-
-
-class WrapSystem(System):
-    """Игровая система: объект ушёл за правый край — возвращаем слева."""
-
-    def update(self, dt):
-        for _eid, (pos,) in self.world.query(Position):
-            if pos.x > 800:
-                pos.x = -50
 
 
 class ControlSystem(System):
@@ -73,11 +65,14 @@ class GameScene(Scene):
         self.engine.events.clear()
         self.engine.events.subscribe("collision", self.on_collision)
 
+        self.collected = 0
+        self.bricks = set()
+
         self.world = World()
         self.world.add_system(ControlSystem(controls))
         self.world.add_system(MovementSystem())
         self.world.add_system(CollisionSystem(self.engine.events))
-        self.world.add_system(WrapSystem())
+        self.world.add_system(BoundsBounceSystem(self.engine.width, self.engine.height))
         self.world.add_system(RenderSystem(self.engine.assets))
 
         ball = self.world.create_entity()
@@ -86,7 +81,6 @@ class GameScene(Scene):
         self.world.add(ball, Sprite("ball.png"))
         self.world.add(ball, Collider(44, 44))
 
-        self.bricks = set()
         for i in range(3):
             brick = self.world.create_entity()
             self.world.add(brick, Position(200 + i * 100, 150))
@@ -99,6 +93,7 @@ class GameScene(Scene):
             if eid in self.bricks:
                 self.bricks.discard(eid)
                 self.world.destroy_entity(eid)
+                self.collected += 1
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN and event.key == pygame.K_BACKSPACE:
@@ -109,5 +104,7 @@ class GameScene(Scene):
 
     def draw(self, screen):
         self.world.draw(screen)
-        text = self.font.render("Backspace: меню", True, (230, 230, 230))
-        screen.blit(text, (60, 40))
+        text = self.font.render(
+            f"Собрано: {self.collected} / 3    Backspace: меню", True, (230, 230, 230)
+        )
+        screen.blit(text, (20, 20))

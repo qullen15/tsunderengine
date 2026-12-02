@@ -11,6 +11,8 @@ from .events import EventBus
 class Engine:
     def __init__(self, width=800, height=600, title="tsunderengine", fps=60):
         pygame.init()
+        self.width = width
+        self.height = height
         self.screen = pygame.display.set_mode((width, height))
         pygame.display.set_caption(title)
         self.assets = Assets()

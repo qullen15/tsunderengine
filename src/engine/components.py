@@ -32,3 +32,7 @@ class Sprite:
 class Collider:
     width: int = 32
     height: int = 32
+
+
+class PlayerControlled:
+    """Метка: сущностью управляет игрок. Данных нет, важен факт наличия."""

@@ -41,15 +41,21 @@ class ControlSystem(System):
 
 class MenuScene(Scene):
     def on_enter(self):
-        self.font = pygame.font.SysFont("arial", 32)
+        self.font = self.engine.assets.font(30)
+        self.small = self.engine.assets.font(22)
 
     def handle_event(self, event):
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
-            self.manager.switch("game")
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_RETURN:
+                self.manager.switch("arkanoid")
+            elif event.key == pygame.K_d:
+                self.manager.switch("demo")
 
     def draw(self, screen):
-        text = self.font.render("tsunderengine — Enter: старт", True, (230, 230, 230))
-        screen.blit(text, (60, 260))
+        title = self.font.render("tsunderengine", True, (230, 230, 230))
+        screen.blit(title, (60, 220))
+        screen.blit(self.small.render("Enter — арканоид", True, (180, 220, 255)), (60, 290))
+        screen.blit(self.small.render("D — демо подсистем", True, (180, 220, 255)), (60, 325))
 
 
 class GameScene(Scene):
@@ -88,7 +94,7 @@ class GameScene(Scene):
             self.world.add(brick, Collider(64, 24))
             self.bricks.add(brick)
 
-    def on_collision(self, a, b):
+    def on_collision(self, a, b, ox=0, oy=0):
         for eid in (a, b):
             if eid in self.bricks:
                 self.bricks.discard(eid)

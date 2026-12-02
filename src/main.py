@@ -1,11 +1,13 @@
 from engine import Engine
-from game.demo import MenuScene, GameScene
+from game.arkanoid import ArkanoidScene
+from game.demo import GameScene, MenuScene
 
 
 def main():
     engine = Engine(title="tsunderengine")
     engine.scenes.register("menu", MenuScene())
-    engine.scenes.register("game", GameScene())
+    engine.scenes.register("demo", GameScene())
+    engine.scenes.register("arkanoid", ArkanoidScene())
     engine.run("menu")
 
 

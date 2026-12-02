@@ -3,7 +3,7 @@
 import pygame
 
 from engine import (
-    Box,
+    Sprite,
     MovementSystem,
     Position,
     RenderSystem,
@@ -60,7 +60,7 @@ class MenuScene(Scene):
 
 class GameScene(Scene):
     def on_enter(self):
-        self.font = pygame.font.SysFont("arial", 24)
+        self.font = self.engine.assets.font(24)
 
         controls = self.engine.input
         controls.bind("left", [pygame.K_LEFT, pygame.K_a])
@@ -72,12 +72,12 @@ class GameScene(Scene):
         self.world.add_system(ControlSystem(controls))
         self.world.add_system(MovementSystem())
         self.world.add_system(WrapSystem())
-        self.world.add_system(RenderSystem())
+        self.world.add_system(RenderSystem(self.engine.assets))
 
-        square = self.world.create_entity()
-        self.world.add(square, Position(350, 300))
-        self.world.add(square, Velocity(0, 0))
-        self.world.add(square, Box(50, 50, (200, 80, 120)))
+        ball = self.world.create_entity()
+        self.world.add(ball, Position(350, 300))
+        self.world.add(ball, Velocity(0, 0))
+        self.world.add(ball, Sprite("ball.png"))
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN and event.key == pygame.K_BACKSPACE:

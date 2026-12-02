@@ -20,3 +20,9 @@ class Box:
     width: int = 32
     height: int = 32
     color: tuple = (200, 80, 120)
+
+
+@dataclass
+class Sprite:
+    name: str = ""
+    layer: int = 0

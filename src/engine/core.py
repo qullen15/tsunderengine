@@ -4,6 +4,7 @@ import pygame
 
 from .input import Input
 from .scene import SceneManager
+from .assets import Assets
 
 
 class Engine:
@@ -11,6 +12,7 @@ class Engine:
         pygame.init()
         self.screen = pygame.display.set_mode((width, height))
         pygame.display.set_caption(title)
+        self.assets = Assets()
         self.clock = pygame.time.Clock()
         self.fps = fps
         self.running = False

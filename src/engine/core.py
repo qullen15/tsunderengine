@@ -1,7 +1,8 @@
-"""Ядро движка: окно, игровой цикл, время."""
+"""Ядро движка: окно, игровой цикл, время, ввод."""
 
 import pygame
 
+from .input import Input
 from .scene import SceneManager
 
 
@@ -14,7 +15,8 @@ class Engine:
         self.fps = fps
         self.running = False
         self.dt = 0.0
-        self.scenes = SceneManager()
+        self.input = Input()
+        self.scenes = SceneManager(self)
 
     def run(self, start_scene):
         self.scenes.switch(start_scene)
@@ -26,6 +28,7 @@ class Engine:
             self.screen.fill((30, 30, 40))
             self.scenes.draw(self.screen)
             pygame.display.flip()
+            self.input.end_frame()
         pygame.quit()
 
     def _process_events(self):
@@ -34,4 +37,5 @@ class Engine:
                 self.running = False
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 self.running = False
+            self.input.handle_event(event)
             self.scenes.handle_event(event)

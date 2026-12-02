@@ -6,6 +6,7 @@ class Scene:
 
     def __init__(self):
         self.manager = None
+        self.engine = None
 
     def on_enter(self):
         pass
@@ -24,12 +25,14 @@ class Scene:
 
 
 class SceneManager:
-    def __init__(self):
+    def __init__(self, engine=None):
+        self.engine = engine
         self.scenes = {}
         self.current = None
 
     def register(self, name, scene):
         scene.manager = self
+        scene.engine = self.engine
         self.scenes[name] = scene
 
     def switch(self, name):

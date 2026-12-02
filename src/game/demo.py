@@ -23,6 +23,28 @@ class WrapSystem(System):
                 pos.x = -50
 
 
+class ControlSystem(System):
+    """Игровая система: управление объектом с клавиатуры."""
+
+    def __init__(self, controls):
+        super().__init__()
+        self.controls = controls
+
+    def update(self, dt):
+        dx = dy = 0.0
+        if self.controls.is_down("left"):
+            dx -= 1
+        if self.controls.is_down("right"):
+            dx += 1
+        if self.controls.is_down("up"):
+            dy -= 1
+        if self.controls.is_down("down"):
+            dy += 1
+        for _eid, (vel,) in self.world.query(Velocity):
+            vel.dx = dx * 250
+            vel.dy = dy * 250
+
+
 class MenuScene(Scene):
     def on_enter(self):
         self.font = pygame.font.SysFont("arial", 32)
@@ -40,14 +62,21 @@ class GameScene(Scene):
     def on_enter(self):
         self.font = pygame.font.SysFont("arial", 24)
 
+        controls = self.engine.input
+        controls.bind("left", [pygame.K_LEFT, pygame.K_a])
+        controls.bind("right", [pygame.K_RIGHT, pygame.K_d])
+        controls.bind("up", [pygame.K_UP, pygame.K_w])
+        controls.bind("down", [pygame.K_DOWN, pygame.K_s])
+
         self.world = World()
+        self.world.add_system(ControlSystem(controls))
         self.world.add_system(MovementSystem())
         self.world.add_system(WrapSystem())
         self.world.add_system(RenderSystem())
 
         square = self.world.create_entity()
-        self.world.add(square, Position(0, 300))
-        self.world.add(square, Velocity(200, 0))
+        self.world.add(square, Position(350, 300))
+        self.world.add(square, Velocity(0, 0))
         self.world.add(square, Box(50, 50, (200, 80, 120)))
 
     def handle_event(self, event):

@@ -23,6 +23,7 @@
 - Python 3.10 или новее (разработка велась на 3.14);
 - pygame-ce 2.5.8 или новее;
 - pytest 8.0 или новее — только для запуска тестов.
+- Проверено фактическим запуском в Windows 11 и Debian GNU/Linux 13; macOS не проверялась.
 
 ## Установка
 
@@ -84,8 +85,8 @@ py -m pytest tests/ -v
 
 ```
 src/
-  engine/     движок: core, scene, ecs, components, systems,
-              input, assets, events, physics
+  engine/     движок: __init__ (публичный интерфейс), core, scene, ecs,
+              components, systems, input, assets, events, physics
   game/       демо-игры: demo.py, arkanoid.py
   main.py     точка входа
 assets/       спрайты
